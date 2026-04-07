@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Farmer Assistant</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container glass">
+        <header>
+            <div class="logo">
+                <button id="back-btn" class="icon-btn" style="display:none; color: var(--primary-color); margin-right: 10px; width: 35px; height: 35px;" title="Back to Home"><i class="fa-solid fa-arrow-left"></i></button>
+                <i class="fa-solid fa-seedling"></i>
+                <h1 data-t="appTitle">AI Farmer Assistant</h1>
+            </div>
+            <div class="controls" style="display: flex; gap: 10px; align-items: center;">
+                <button id="dark-toggle" class="icon-btn" title="Toggle Dark Mode" style="width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.6);"><i class="fa-solid fa-moon"></i></button>
+                <button id="lang-toggle" class="btn glass-btn">தமிழ் / English</button>
+            </div>
+        </header>
+
+        <!-- Views Container -->
+        <div id="views-container">
+            
+            <!-- HOME VIEW -->
+            <div id="home-view" class="app-view" style="display: block;">
+                
+                <div class="hero-banner glass">
+                    <div class="hero-overlay">
+                        <img src="farmer_illustration.png" alt="Farmer" class="hero-illustration">
+                        <h2 data-t="welcomeMsg">Welcome to AI Farmer Assistant</h2>
+                    </div>
+                </div>
+                
+                <div class="nav-grid">
+                    <div class="nav-card glass" onclick="navigateTo('weather-view')">
+                        <i class="fa-solid fa-cloud-sun fa-3x"></i>
+                        <h3 data-t="navWeather">Weather & Suggestions</h3>
+                    </div>
+                    <div class="nav-card glass" onclick="navigateTo('market-view')">
+                        <i class="fa-solid fa-chart-line fa-3x"></i>
+                        <h3 data-t="navMarket">Market Prices</h3>
+                    </div>
+                    <div class="nav-card glass" onclick="navigateTo('query-view')">
+                        <i class="fa-solid fa-microphone fa-3x"></i>
+                        <h3 data-t="navQuery">Ask Assistant</h3>
+                    </div>
+                    <div class="nav-card glass" onclick="navigateTo('schemes-view')">
+                        <i class="fa-solid fa-hand-holding-dollar fa-3x"></i>
+                        <h3 data-t="navSchemes">Government Schemes</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEATHER & SUGGESTIONS VIEW -->
+            <div id="weather-view" class="app-view" style="display: none;">
+                <section class="top-panels">
+                    <div class="weather-panel card glass">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h2 style="margin-bottom: 0;"><i class="fa-solid fa-cloud-sun"></i> <span data-t="weatherTitle">Weather & Advice</span></h2>
+                        </div>
+                        <div class="location-input-group" style="display: flex; gap: 8px; margin-bottom: 16px;">
+                            <input type="text" id="location-input" placeholder="Enter city..." data-placeholder-t="cityPlaceholder" style="padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.6); background: rgba(255,255,255,0.5); outline: none; flex: 1; color: var(--text-primary);">
+                            <button class="btn glass-btn" id="change-loc-btn" data-t="changeLocBtn" style="padding: 8px 12px; font-size: 0.85rem;">Change</button>
+                            <button class="icon-btn" id="gps-btn" title="Use GPS location" style="width: 36px; height: 36px; font-size: 1.1rem; border: 1px solid rgba(255,255,255,0.6);"><i class="fa-solid fa-location-crosshairs"></i></button>
+                        </div>
+                        <div class="weather-content" id="weather-display">
+                            <p data-t="loadingLocation">Acquiring location...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="smart-panel card glass">
+                        <h2><i class="fa-solid fa-lightbulb"></i> <span data-t="suggestionsTitle">Season Suggestions</span></h2>
+                        <div class="suggestions-list" id="suggestions-list">
+                            <div class="season-card">
+                                <i class="fa-solid fa-wheat-awn season-icon"></i>
+                                <span data-t="suggestion1">Time to harvest Samba crops.</span>
+                            </div>
+                            <div class="season-card">
+                                <i class="fa-solid fa-tractor season-icon"></i>
+                                <span data-t="suggestion2">Prepare soil for summer Kuruvai.</span>
+                            </div>
+                            <div class="season-card">
+                                <i class="fa-solid fa-chart-pie season-icon"></i>
+                                <span data-t="suggestion3">Check local market rates daily.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- DAILY MARKET VIEW -->
+            <div id="market-view" class="app-view" style="display: none;">
+                <div class="market-panel card glass" style="max-width: 800px; margin: 0 auto;">
+                    <h2><i class="fa-solid fa-chart-line"></i> <span data-t="marketTitle">Daily Market Prices</span></h2>
+                    <div class="market-content" id="market-display" style="margin-top: 10px;">
+                        <p data-t="loadingMarket">Loading market data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN QUERY VIEW -->
+            <div id="query-view" class="app-view" style="display: none;">
+                <section class="query-section card glass active-focus" style="max-width: 800px; margin: 0 auto;">
+                    <h2 data-t="queryHeader">Ask Your Farming Question</h2>
+                    <div class="input-area">
+                        <textarea id="query-input" placeholder="E.g., Leaves turning yellow, what to do?" data-placeholder-t="queryPlaceholder" rows="3"></textarea>
+                        
+                        <div class="quick-suggestions" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px;">
+                            <button class="suggestion-pill btn glass-btn" data-query="When to irrigate?" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-droplet"></i> <span data-t="pillIrrigation">Irrigation Advice</span></button>
+                            <button class="suggestion-pill btn glass-btn" data-query="Best crop now?" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-leaf"></i> <span data-t="pillCrop">Best Crop for now</span></button>
+                            <button class="suggestion-pill btn glass-btn" data-query="Fertilizer usage" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-flask"></i> <span data-t="pillFertilizer">Fertilizer usage</span></button>
+                        </div>
+
+                        <div class="input-actions" style="justify-content: space-between; margin-top: 15px;">
+                            <button class="btn glass-btn" id="clear-btn" data-t="clearBtn">Clear Search</button>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="icon-btn mic-btn" id="mic-btn" title="Speak your question">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span class="pulse-ring"></span>
+                                </button>
+                                <button class="btn send-btn" id="send-btn" data-t="sendBtn">Ask Assistant</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="response-area" id="response-area" style="display: none;">
+                        <h3 data-t="answerHeader">Assistant Response:</h3>
+                        <div id="ai-response-content" class="response-content"></div>
+                        <button class="icon-btn tts-btn" id="tts-btn" title="Read aloud"><i class="fa-solid fa-volume-up"></i></button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SCHEMES VIEW -->
+            <div id="schemes-view" class="app-view" style="display: none;">
+                <section class="schemes-section">
+                    <h2 class="section-title"><i class="fa-solid fa-hand-holding-dollar"></i> <span data-t="schemesTitle">Government Schemes</span></h2>
+                    
+                    <div id="daily-scheme-update" class="daily-scheme-banner glass"></div>
+                    
+                    <div class="schemes-grid" id="schemes-grid">
+                        <!-- Cards injected dynamically via JS -->
+                    </div>
+                </section>
+            </div>
+            
+        </div> <!-- End Views Container -->
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast glass"></div>
+
+    <script src="app.js?v=7"></script>
+</body>
+</html>
